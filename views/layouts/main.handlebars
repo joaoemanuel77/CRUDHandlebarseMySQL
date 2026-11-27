@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{#if tituloPagina}}{{tituloPagina}} | {{/if}}Biblioteca</title>
+
+  {{! O Express serve este arquivo a partir de public/css. }}
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  {{! Cabeçalho compartilhado pelas páginas que usam este layout. }}
+  <header class="cabecalho">
+    <div class="cabecalho__conteudo">
+      <a class="marca" href="/">Biblioteca</a>
+
+      <nav class="menu" aria-label="Navegação principal">
+        <a href="/">Início</a>
+        <a href="/acervo">Acervo</a>
+        <a class="menu__adicionar" href="/create">Adicionar livro</a>
+      </nav>
+    </div>
+  </header>
+
+  {{! O Handlebars insere aqui o HTML da página renderizada. }}
+  <main class="conteudo">
+    {{{body}}}
+  </main>
+
+  {{! Rodapé compartilhado pelas páginas que usam este layout. }}
+  <footer class="rodape">
+    <div class="rodape__conteudo">
+      <p>Biblioteca</p>
+    </div>
+  </footer>
+</body>
+</html>

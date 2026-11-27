@@ -1,0 +1,266 @@
+@import url(./home.css);
+@import url(./acervo.css);
+@import url(./create.css);
+  
+/* Cores e tipografia compartilhadas pelas páginas da biblioteca. */
+:root {
+  --fundo: #f3f6f5;
+  --superficie: #fff;
+  --texto: #182c28;
+  --secundario: #445952;
+  --borda: #d4dfda;
+  --primaria: #165749;
+  --primaria-hover: #104437;
+  --excluir: #9b2727;
+
+  font-family: system-ui, sans-serif;
+  color: var(--texto);
+  background-color: var(--fundo);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Cabeçalho e links de navegação. */
+.cabecalho {
+  background-color: var(--primaria-hover);
+  color: #fff;
+}
+
+.cabecalho__conteudo,
+.conteudo {
+  width: min(68rem, calc(100% - 2rem));
+  margin-inline: auto;
+}
+
+.cabecalho__conteudo,
+.menu {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.cabecalho__conteudo {
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.9rem;
+}
+
+.cabecalho a {
+  color: inherit;
+}
+
+.marca {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  gap: 0.25rem 1rem;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  text-underline-offset: 0.25em;
+}
+
+.conteudo {
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.conteudo h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/* Cada section do acervo apresenta um livro e seus formulários. */
+.conteudo > section {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background-color: var(--superficie);
+}
+
+.conteudo > section h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.conteudo > section h2 + p {
+  margin: 0.25rem 0 1rem;
+  color: var(--secundario);
+}
+
+/* Organiza os campos em colunas quando há espaço e empilha no celular. */
+.conteudo form[action$="/editar"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.conteudo form p {
+  margin: 0;
+}
+
+.conteudo form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.conteudo form input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #7f948c;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  background-color: #fff;
+}
+
+
+    
+  
+
+.menu {
+  gap: 0.25rem 1rem;
+}
+
+.menu a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  text-underline-offset: 0.25em;
+}
+
+.conteudo {
+  flex: 1;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem);
+}
+
+.conteudo h1 {
+  margin: 0 0 1.5rem;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.2;
+}
+
+/* Cada section do acervo apresenta um livro e seus formulários. */
+.conteudo > section {
+  margin-bottom: 1rem;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background-color: var(--superficie);
+}
+
+.conteudo > section h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+}
+
+.conteudo > section h2 + p {
+  margin: 0.25rem 0 1rem;
+  color: var(--secundario);
+}
+
+/* Organiza os campos em colunas quando há espaço e empilha no celular. */
+.conteudo form[action$="/editar"] {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.conteudo form p {
+  margin: 0;
+}
+
+.conteudo form label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.conteudo form input {
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #7f948c;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 400;
+  color: var(--texto);
+  background-color: #fff;
+}
+
+/* Botões do acervo e indicação de foco ao navegar com o teclado. */
+.conteudo form button {
+  justify-self: start;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--primaria);
+  cursor: pointer;
+}
+
+.conteudo form button:hover {
+  background-color: var(--primaria-hover);
+}
+
+.conteudo form[action$="/editar"] button {
+  grid-column: 1 / -1;
+}
+
+.conteudo form[action$="/excluir"] {
+  margin-top: 0.65rem;
+}
+
+.conteudo form[action$="/excluir"] button {
+  border-color: currentColor;
+  color: var(--excluir);
+  background-color: #fff;
+}
+
+.conteudo form[action$="/excluir"] button:hover {
+  background-color: #fceeee;
+}
+
+:focus-visible {
+  outline: 3px solid #986319;
+  outline-offset: 3px;
+}
+
+.cabecalho :focus-visible {
+  outline-color: #ffdf96;
+}
+
+/* Rodapé compartilhado. */
+.rodape {
+  border-top: 1px solid var(--borda);
+  background-color: var(--superficie);
+  color: var(--secundario);
+}
+
+.rodape__conteudo {
+  padding-block: 1rem;
+  text-align: center;
+}
+
+.rodape__conteudo p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+

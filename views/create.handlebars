@@ -1,0 +1,42 @@
+<div class="create">
+  <h1>Adicionar livro</h1>
+
+  {{! Se houver um erro, o formulário exibe a mensagem e mantém os valores. }}
+  {{#if erro}}
+    <p class="create__erro" id="create-erro" role="alert">{{erro}}</p>
+  {{/if}}
+
+  <form class="create__formulario" action="/create" method="post"{{#if erro}} aria-describedby="create-erro"{{/if}}>
+    <div class="create__campos">
+      <label class="create__titulo">
+        Título
+        <input name="titulo" value="{{livro.titulo}}" maxlength="200" required>
+      </label>
+
+      <label>
+        Autor
+        <input name="autor" value="{{livro.autor}}" maxlength="150" required>
+      </label>
+
+      <label>
+        Gênero
+        <input name="genero" value="{{livro.genero}}" maxlength="80" required>
+      </label>
+
+      <label>
+        Ano de publicação
+        <input type="number" name="ano_publicacao" value="{{livro.ano_publicacao}}" min="1" max="9999" required>
+      </label>
+
+      <label>
+        Exemplares
+        <input type="number" name="quantidade" value="{{livro.quantidade}}" min="0" max="4294967295" required>
+      </label>
+    </div>
+
+    <div class="create__acoes">
+      <button type="submit">Cadastrar livro</button>
+      <a href="/acervo">Cancelar</a>
+    </div>
+  </form>
+</div>

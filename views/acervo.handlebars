@@ -1,0 +1,55 @@
+<div class="acervo">
+  <h1>Acervo da biblioteca</h1>
+
+  {{! Cada livro recebido da rota ocupa um cartão. }}
+  <div class="acervo__lista">
+    {{#each livros}}
+      <article class="acervo__livro" aria-labelledby="livro-{{id}}">
+        <h2 id="livro-{{id}}">{{titulo}}</h2>
+
+        {{! O formulário já vem preenchido com os dados cadastrados. }}
+        <form id="editar-livro-{{id}}" action="/acervo/{{id}}/editar" method="post">
+          <div class="acervo__campos">
+            <label class="acervo__titulo">
+              Título
+              <input name="titulo" value="{{titulo}}" maxlength="200" required>
+            </label>
+
+            <label>
+              Autor
+              <input name="autor" value="{{autor}}" maxlength="150" required>
+            </label>
+
+            <label>
+              Gênero
+              <input name="genero" value="{{genero}}" maxlength="80" required>
+            </label>
+
+            <label>
+              Ano de publicação
+              <input type="number" name="ano_publicacao" value="{{ano_publicacao}}" min="1" max="9999" required>
+            </label>
+
+            <label>
+              Exemplares
+              <input type="number" name="quantidade" value="{{quantidade}}" min="0" max="4294967295" required>
+            </label>
+          </div>
+        </form>
+
+        <div class="acervo__acoes">
+          {{! O botão envia o formulário de edição pelo ID do formulário. }}
+          <button class="acervo__botao" type="submit" form="editar-livro-{{id}}">Salvar alterações</button>
+
+          {{! A exclusão tem seu próprio formulário e pede confirmação. }}
+          <form class="acervo__exclusao" action="/acervo/{{id}}/excluir" method="post"
+                onsubmit="return confirm('Excluir este livro?')">
+            <button class="acervo__botao acervo__botao--excluir" type="submit">Excluir livro</button>
+          </form>
+        </div>
+      </article>
+    {{else}}
+      <p class="acervo__vazio">Nenhum livro cadastrado.</p>
+    {{/each}}
+  </div>
+</div>

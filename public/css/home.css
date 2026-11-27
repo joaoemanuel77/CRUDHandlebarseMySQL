@@ -1,0 +1,41 @@
+
+    
+  
+/* Estilos da página inicial. As cores vêm do style.css. */
+.home__painel {
+  padding: clamp(1.5rem, 6vw, 4.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  background: var(--superficie);
+}
+
+.home .home__titulo {
+  max-width: 18ch;
+  margin: 0 0 1rem;
+  color: var(--primaria-hover);
+  font-size: clamp(2rem, 6vw, 3.75rem);
+  line-height: 1.1;
+}
+
+.home__descricao {
+  max-width: 48ch;
+  margin: 0 0 1.5rem;
+  color: var(--secundario);
+  font-size: 1.05rem;
+}
+
+/* O link para o acervo tem aparência de botão. */
+.home__botao {
+  display: inline-block;
+  padding: 0.7rem 1.15rem;
+  border-radius: 0.45rem;
+  color: var(--superficie);
+  background: var(--primaria);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home__botao:hover {
+  background: var(--primaria-hover);
+}
+

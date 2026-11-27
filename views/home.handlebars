@@ -1,0 +1,12 @@
+{{! O layout main.handlebars já fornece o cabeçalho, o main e o rodapé. }}
+<div class="home">
+  <section class="home__painel" aria-labelledby="titulo-home">
+    <h1 class="home__titulo" id="titulo-home">Bem-vindo à Biblioteca</h1>
+    <p class="home__descricao">
+      Consulte os livros cadastrados, confira a quantidade de exemplares e atualize os registros do acervo.
+    </p>
+
+    {{! O link abre a rota que lista os livros. }}
+    <a class="home__botao" href="/acervo">Acessar o acervo</a>
+  </section>
+</div>

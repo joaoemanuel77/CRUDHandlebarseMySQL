@@ -1,0 +1,96 @@
+
+    
+  
+/* A lista ocupa uma coluna no celular e duas quando há espaço. */
+.acervo__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+.acervo__livro,
+.acervo__vazio {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background-color: var(--superficie);
+}
+
+.acervo__livro h2 {
+  margin: 0 0 1rem;
+  color: var(--primaria-hover);
+  font-size: 1.2rem;
+  overflow-wrap: anywhere;
+}
+
+/* O título ocupa a linha toda. Os outros campos se ajustam à largura. */
+.acervo__campos {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+}
+
+.acervo__titulo {
+  grid-column: 1 / -1;
+}
+
+.acervo .acervo__campos label {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.acervo .acervo__campos input {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #7f948c;
+  border-radius: 0.4rem;
+  background-color: var(--superficie);
+  color: var(--texto);
+  font: inherit;
+  font-weight: 400;
+}
+
+/* Mantém Salvar e Excluir juntos, com quebra de linha em telas estreitas. */
+.acervo__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.acervo .acervo__acoes .acervo__exclusao {
+  margin: 0;
+}
+
+.acervo .acervo__acoes .acervo__botao {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid transparent;
+  border-radius: 0.4rem;
+  background-color: var(--primaria);
+  color: var(--superficie);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.acervo .acervo__acoes .acervo__botao:hover {
+  background-color: var(--primaria-hover);
+}
+
+.acervo .acervo__acoes .acervo__botao--excluir {
+  border-color: var(--excluir);
+  background-color: var(--superficie);
+  color: var(--excluir);
+}
+
+.acervo .acervo__acoes .acervo__botao--excluir:hover {
+  background-color: #fceeee;
+}
+

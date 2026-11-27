@@ -1,0 +1,46 @@
+
+    
+  
+/* Limita a largura do formulário em telas grandes. */
+.create {
+  max-width: 42rem;
+}
+
+.create__formulario {
+  padding: clamp(1rem, 4vw, 2rem);
+  border: 1px solid var(--borda);
+  border-radius: 0.75rem;
+  background-color: var(--superficie);
+}
+
+/* Os campos passam para uma coluna quando a tela é estreita. */
+.create__campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.85rem 1rem;
+}
+
+.create__titulo {
+  grid-column: 1 / -1;
+}
+
+.create__acoes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.create__acoes a {
+  color: var(--primaria);
+  text-underline-offset: 0.2em;
+}
+
+.create__erro {
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--excluir);
+  background-color: #fceeee;
+  color: var(--excluir);
+}
+
